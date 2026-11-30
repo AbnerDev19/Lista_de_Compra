@@ -30,6 +30,8 @@ jobs:
 
       - name: Configurar ferramentas do Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Instalar componentes do Android SDK
         run: |
@@ -56,7 +58,8 @@ jobs:
       - name: Gerar APK
         run: flutter build apk --release --no-pub
 
-      - uses: actions/upload-artifact@v4
+      - name: Guardar APK para download
+        uses: actions/upload-artifact@v4
         with:
           name: Compras-Aula15
           path: build/app/outputs/flutter-apk/app-release.apk
@@ -85,10 +88,3 @@ jobs:
           else
             gh release create "$TAG" dist/app-release.apk --verify-tag --title "Compras $TAG" --generate-notes
           fi
-
-      - name: Configurar ferramentas do Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: platform-tools
-
-      - name: Instalar componentes do Android SDK
