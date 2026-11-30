@@ -85,3 +85,10 @@ jobs:
           else
             gh release create "$TAG" dist/app-release.apk --verify-tag --title "Compras $TAG" --generate-notes
           fi
+
+      - name: Configurar ferramentas do Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Instalar componentes do Android SDK
